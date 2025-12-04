@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Payment Yuki</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: linear-gradient(to bottom, rgba(20, 20, 20, 0.95), rgba(10, 10, 10, 1));
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .header-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 10px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+            letter-spacing: 1px;
+        }
+        
+        .header-subtitle {
+            font-size: 1.3rem;
+            color: #aaa;
+            margin-bottom: 20px;
+        }
+        
+        .welcome-text {
+            background: linear-gradient(90deg, #333, #222);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 15px;
+            border-left: 4px solid #ff4081;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        .highlight {
+            color: #ff4081;
+            font-weight: 600;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        /* Payment Methods Section */
+        .payment-methods {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #fff;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #333;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, #ff4081, #9c27b0);
+        }
+        
+        .payment-card {
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #333;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            border-color: #444;
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .payment-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .dana-icon {
+            background: linear-gradient(135deg, #00a3ff, #0088cc);
+            color: white;
+        }
+        
+        .gopay-icon {
+            background: linear-gradient(135deg, #00aa13, #008811);
+            color: white;
+        }
+        
+        .ovo-icon {
+            background: linear-gradient(135deg, #4c2396, #3a1b72);
+            color: white;
+        }
+        
+        .payment-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .payment-details {
+            margin-top: 15px;
+        }
+        
+        .detail-item {
+            display: flex;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        
+        .detail-label {
+            width: 120px;
+            color: #aaa;
+            font-weight: 500;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: #fff;
+            word-break: break-all;
+        }
+        
+        .copy-btn {
+            background-color: #333;
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            font-size: 0.8rem;
+            transition: background-color 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background-color: #444;
+        }
+        
+        /* QRIS Section */
+        .qris-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .qris-card {
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid #333;
+            text-align: center;
+        }
+        
+        .qris-placeholder {
+            width: 100%;
+            height: 250px;
+            background-color: #222;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            border: 2px dashed #444;
+        }
+        
+        .qris-icon {
+            font-size: 4rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .qris-text {
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .qris-info {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 15px;
+        }
+        
+        /* Grup WhatsApp Section */
+        .group-section {
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .group-card {
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border: 1px solid #333;
+            display: flex;
+            align-items: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .group-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .group-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 2.5rem;
+            color: white;
+        }
+        
+        .group-info {
+            flex: 1;
+        }
+        
+        .group-title {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        
+        .group-description {
+            color: #aaa;
+            margin-bottom: 15px;
+        }
+        
+        .group-link {
+            display: inline-block;
+            background: linear-gradient(90deg, #25d366, #128c7e);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+        }
+        
+        .group-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        .group-link i {
+            margin-right: 8px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+            border-top: 1px solid #333;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        .footer-text {
+            margin-bottom: 10px;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 2.2rem;
+            }
+            
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .group-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .group-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .payment-card, .qris-card, .group-card {
+            animation: fadeIn 0.6s ease forwards;
+        }
+        
+        .payment-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .payment-card:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .qris-card {
+            animation-delay: 0.3s;
+        }
+        
+        .group-card {
+            animation-delay: 0.4s;
+        }
+        
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.3s, transform 0.3s;
+            z-index: 1000;
+            font-weight: 500;
+        }
+        
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="header-title">WEB PAYMENT YUKI</h1>
+            <p class="header-subtitle">Layanan Pembayaran Online yang Aman dan Terpercaya</p>
+            <div class="welcome-text">
+                <span class="highlight">MENU WELCOME WEB PAY YUKI</span> - Selamat datang di halaman pembayaran resmi Yuki. Silakan pilih metode pembayaran yang tersedia.
+            </div>
+        </header>
+        
+        <main class="main-content">
+            <section class="payment-methods">
+                <h2 class="section-title">Metode Pembayaran</h2>
+                
+                <!-- Dana Payment -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon dana-icon">
+                            <i class="fas fa-wallet"></i>
+                        </div>
+                        <div class="payment-title">DANA</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Nomor:</span>
+                            <span class="detail-value" id="dana-number">0881010703290</span>
+                            <button class="copy-btn" onclick="copyToClipboard('dana-number')">Salin</button>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Nama:</span>
+                            <span class="detail-value">DARXXX</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- GoPay Payment -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon gopay-icon">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div class="payment-title">GOPAY</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Nomor:</span>
+                            <span class="detail-value" id="gopay-number">085814448535</span>
+                            <button class="copy-btn" onclick="copyToClipboard('gopay-number')">Salin</button>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Nama:</span>
+                            <span class="detail-value">NAGOMO</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- OVO Payment -->
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <div class="payment-icon ovo-icon">
+                            <i class="fas fa-credit-card"></i>
+                        </div>
+                        <div class="payment-title">OVO</div>
+                    </div>
+                    <div class="payment-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Nomor:</span>
+                            <span class="detail-value" id="ovo-number">085814448535</span>
+                            <button class="copy-btn" onclick="copyToClipboard('ovo-number')">Salin</button>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Nama:</span>
+                            <span class="detail-value">WAWA</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- QRIS Section -->
+            <section class="qris-section">
+                <h2 class="section-title">QRIS Payment</h2>
+                <div class="qr_ID1025382263529_25.04.25_174555006_1745550067351.7z">
+                    <div class="qris-placeholder">
+                        <i class="qr_ID1025382263529_25.04.25_174555006_1745550067351.7z"></i>
+                        <p class="qris-text">QR Code akan muncul setelah memilih produk</p>
+                    </div>
+                    <p class="qris-info">Scan QRIS di atas untuk pembayaran multi-payment (DANA, OVO, GoPay, LinkAja, dll).</p>
+                    <p class="qris-info">Pastikan nominal pembayaran sesuai dengan pesanan Anda.</p>
+                </div>
+            </section>
+            
+            <!-- Grup WhatsApp Section -->
+            <section class="group-section">
+                <h2 class="section-title">Grup WhatsApp</h2>
+                <div class="group-card">
+                    <div class="group-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <div class="group-info">
+                        <h3 class="group-title">Grup WhatsApp Yuki</h3>
+                        <p class="group-description">Bergabunglah dengan grup WhatsApp kami untuk mendapatkan informasi terbaru, promosi, dan bantuan dari tim Yuki.</p>
+                        <a href="https://chat.whatsapp.com/HNt9JnyBsnG25fWFQz0Bbm" target="_blank" class="group-link">
+                            <i class="fab fa-whatsapp"></i> Gabung Grup Sekarang
+                        </a>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <footer>
+            <p class="footer-text">© 2023 Web Payment Yuki. Semua hak dilindungi undang-undang.</p>
+            <p class="footer-text">Hanya gunakan metode pembayaran yang tertera di atas untuk transaksi dengan Yuki.</p>
+        </footer>
+    </div>
+    
+    <!-- Notification Element -->
+    <div class="notification" id="notification">
+        Nomor berhasil disalin ke clipboard!
+    </div>
+    
+    <script>
+        // Function to copy text to clipboard
+        function copyToClipboard(elementId) {
+            const element = document.getElementById(elementId);
+            const text = element.innerText;
+            
+            // Create a temporary textarea element
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            
+            // Select and copy the text
+            textarea.select();
+            document.execCommand('copy');
+            
+            // Remove the temporary element
+            document.body.removeChild(textarea);
+            
+            // Show notification
+            showNotification();
+        }
+        
+        // Function to show notification
+        function showNotification() {
+            const notification = document.getElementById('notification');
+            notification.classList.add('show');
+            
+            // Hide notification after 3 seconds
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // Add some interactivity to payment cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const paymentCards = document.querySelectorAll('.payment-card');
+            
+            paymentCards.forEach(card => {
+                card.addEventListener('click', function(e) {
+                    // Only trigger if not clicking the copy button
+                    if (!e.target.classList.contains('copy-btn')) {
+                        this.style.borderColor = '#ff4081';
+                        
+                        setTimeout(() => {
+                            this.style.borderColor = '#333';
+                        }, 500);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
